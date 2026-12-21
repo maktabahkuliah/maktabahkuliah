@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maktabah Kampus</title>
+<style>
+:root,[data-theme=terang]{--bg:#fff8ee;--card:#fff;--ink:#241c35;--mute:#6f667f;--line:#eadfce;--a:#e8590c;--a2:#1971c2;--on:#fff}
+[data-theme=gelap]{--bg:#0f1220;--card:#1a1f33;--ink:#eef0ff;--mute:#9aa1c0;--line:#2c3352;--a:#ffb020;--a2:#38d9a9;--on:#14141f}
+[data-theme=hijau]{--bg:#eaf7ee;--card:#fff;--ink:#0f2e1d;--mute:#4f6f5d;--line:#c6e6d1;--a:#087f4b;--a2:#a66300;--on:#fff}
+[data-theme=ungu]{--bg:#1c1033;--card:#2a1a4a;--ink:#f6efff;--mute:#bba9dc;--line:#432c70;--a:#d0a2ff;--a2:#ff87c3;--on:#1c1033}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+h1{margin:0;font-size:24px;color:var(--a)}
+.themes,.tabs{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+button{cursor:pointer}
+button.on,.dl{background:var(--a);border-color:var(--a);color:var(--on);font-weight:700}
+.tabs{margin:16px 0}.tabs button{flex:1}
+#q{width:100%;font-size:17px;padding:14px;border:2px solid var(--a)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:10px 0}
+.info{color:var(--mute);margin:8px 0}
+h2{font-size:16px;margin:20px 0 8px;color:var(--a2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.card b{font-size:16px}.ar{font-size:22px;direction:rtl;text-align:right}
+.tags{display:flex;gap:5px;flex-wrap:wrap}.tags span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--mute)}
+.best{border:2px solid var(--a);border-top-width:8px;margin-top:12px}
+.card{cursor:pointer;padding:10px}
+.cover{aspect-ratio:3/4;border-radius:10px;background:var(--c);color:#fff;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;text-shadow:0 1px 3px #0008;box-shadow:inset 8px 0 #0003}
+.cover .ar{font-size:24px;text-align:center}.cover small{margin-top:8px}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.best{flex-direction:row;gap:14px}.best .cover{width:40%;max-width:190px;flex:none;align-self:flex-start}
+.best>div:last-child{display:flex;flex-direction:column;gap:6px;min-width:0}
+dialog{width:min(420px,92vw);max-height:92vh;overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:16px}
+dialog::backdrop{background:#000a}
+dialog .cover{width:65%;margin:0 auto 12px}
+dialog iframe{width:100%;height:55vh;border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+.act{display:grid;gap:8px;margin-top:12px}
+form{display:grid;gap:8px}form label{display:grid;gap:3px;font-size:13px;color:var(--mute)}form input,form select{width:100%}
+.kls{display:flex;flex-wrap:wrap;gap:10px}.kls label{display:flex;gap:4px}.kls input{width:auto}
+.empty{text-align:center;padding:30px;color:var(--mute)}
+/* gaya Ceria Pop */
+body{font-family:'Trebuchet MS',system-ui,sans-serif;font-weight:600}
+header{gap:14px}h1{font-size:22px;background:var(--a);color:var(--on);padding:4px 12px;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);border-radius:6px;transform:rotate(-1.5deg)}
+button,input,select,.card,dialog{border:3px solid var(--ink);border-radius:8px}
+button,#q,.card{box-shadow:4px 4px 0 var(--ink)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--a2);outline-offset:3px}
+.themes button{padding:5px 9px;box-shadow:2px 2px 0 var(--ink)}
+button.on,.dl{border-color:var(--ink)}
+.tabs button:nth-child(1){background:#ffd43b;color:#111}.tabs button:nth-child(2){background:#69db7c;color:#111}.tabs button:nth-child(3){background:#74c0fc;color:#111}
+.tabs button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink);text-decoration:underline 3px}
+.card{background:color-mix(in srgb,var(--c),var(--card) 80%)}
+.cover{border:3px solid var(--ink);border-radius:4px;box-shadow:none}
+.card>div:last-child button{width:100%}.card .info{margin:2px 0 6px;font-size:12px;color:var(--ink)}
+.tags span{border:2px solid var(--ink);color:var(--ink);background:var(--card)}
+.bar{display:flex;gap:10px;margin:14px 0}.bar button{flex:1}
+.filters[hidden],#reset[hidden]{display:none}
+@media(max-width:420px){.wrap{padding:14px}.grid{grid-template-columns:1fr 1fr;gap:12px}.card{padding:8px}.best{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>📚 Maktabah Kampus</h1><div class="themes" id="themes"></div></header>
+<nav class="tabs" id="tabs"></nav>
+<input id="q" type="search" placeholder="Cari: jurumiyah, safinah, فقه, soal uts nahwu smt 1…" autocomplete="off">
+<div class="bar"><button id="filterBtn" aria-expanded="false" aria-controls="filters">🎛 Filter</button><button class="dl" id="addBtn">➕ Tambah file</button></div>
+<div class="filters" id="filters" hidden></div>
+<button id="reset" hidden>Reset filter</button>
+<div class="info" id="info" aria-live="polite"></div>
+<main id="out"></main>
+<p style="text-align:center;margin-top:30px"><button id="adminBtn">🔑 Admin</button></p>
+<dialog id="modal"></dialog>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+/* ================= DATA CONTOH (hanya dipakai kalau config.js kosong) =================
+   Semua di bawah ini CONTOH. Ganti dengan data asli.
+   file: isi lokasi file, mis. "files/jurumiyah.pdf". Kosong = file contoh.
+   kelas: huruf kelas yang diajar ust tsb.
+   cover: gambar sampul, mis. "covers/jurumiyah.jpg". Kosong = sampul otomatis.
+   Urutan: ..., format, alias, file, cover                               */
+const DATA=[];
+function add(menu,judul,arab,mapel,ust,semester,kelas,jenis,format,alias="",file="",cover=""){
+  DATA.push({menu,judul,arab,mapel,ust,semester,kelas:kelas.split(""),jenis,format,alias,file,cover});
+}
+// menu "kitab"
+add("kitab","Al-Ajurumiyyah","الآجرومية","Nahwu","Ust. Ahmad",1,"ABCD","Kitab","PDF","jurumiyah jurumiah");
+add("kitab","Mukhtashar Jiddan","مختصر جدا","Nahwu","Ust. Fauzan",1,"EFGH","Kitab","PDF","syarah jurumiyah dahlan");
+add("kitab","Amtsilah Tashrifiyyah","الأمثلة التصريفية","Sharaf","Ust. Hasan",1,"ABCDEFGH","Kitab","PDF","shorof tasrif");
+add("kitab","Safinatun Najah","سفينة النجاة","Fiqih","Ust. Zaid",1,"ABC","Kitab","PDF","safinah");
+add("kitab","Al-Arbain An-Nawawiyyah","الأربعون النووية","Hadits","Ust. Yusuf",2,"ABCDEFGH","Kitab","PDF","arbain nawawi");
+add("kitab","Tsalatsatul Ushul","ثلاثة الأصول","Aqidah","Ust. Hamzah",2,"ABCD","Kitab","PDF","usul tsalasah");
+add("kitab","Fathul Qarib","فتح القريب","Fiqih","Ust. Zaid",3,"ABCD","Kitab","PDF","taqrib");
+add("kitab","Fathul Qarib","فتح القريب","Fiqih","Ust. Mahmud",3,"EFGH","Kitab","PDF","taqrib");
+add("kitab","Al-Waraqat","الورقات","Ushul Fiqih","Ust. Mahmud",3,"ABCDEFGH","Kitab","PDF","juwaini");
+add("kitab","Al-Baiquniyyah","البيقونية","Musthalah Hadits","Ust. Yusuf",4,"ABCD","Kitab","PDF","mustolah baiquni");
+add("kitab","Bulughul Maram","بلوغ المرام","Hadits","Ust. Hamzah",5,"ABCDEFGH","Kitab","PDF","ibnu hajar");
+// menu "materi"
+add("materi","Slide Isim Fiil Huruf","الاسم والفعل والحرف","Nahwu","Ust. Ahmad",1,"ABCD","Slide","PPTX","kalimat kalam");
+add("materi","Rangkuman Thaharah","الطهارة","Fiqih","Ust. Zaid",1,"ABC","Rangkuman","DOCX","bersuci wudhu tayammum");
+add("materi","Tasyjir Pembagian Kalimat","تشجير أقسام الكلمة","Nahwu","Ust. Fauzan",1,"EFGH","Tasyjir","PDF","bagan pohon ilmu");
+add("materi","Tasyjir Hukum Taklifi","تشجير الأحكام التكليفية","Ushul Fiqih","Ust. Mahmud",3,"ABCDEFGH","Tasyjir","PDF","wajib sunnah haram");
+// menu "soal"
+add("soal","Soal UTS Nahwu","اختبار النحو","Nahwu","Ust. Ahmad",1,"ABCD","UTS","PDF","jurumiyah ujian tengah");
+add("soal","Soal UAS Fiqih","اختبار الفقه","Fiqih","Ust. Zaid",3,"ABCD","UAS","PDF","fathul qarib ujian akhir");
+add("soal","Latihan Pekanan Sharaf","تمرين الصرف","Sharaf","Ust. Hasan",1,"ABCDEFGH","Latihan Pekanan","DOCX","tasrif mingguan");
+add("soal","Tugas Takhrij Hadits","واجب التخريج","Hadits","Ust. Yusuf",2,"ABCDEFGH","Tugas","DOCX","arbain pr");
+/* ================= AKHIR DATA ================= */
+
+/* ---------- mesin tebak ---------- */
+const AR={ا:"a",أ:"a",إ:"i",آ:"a",ب:"b",ت:"t",ث:"ts",ج:"j",ح:"h",خ:"kh",د:"d",ذ:"dz",ر:"r",ز:"z",س:"s",ش:"sy",ص:"sh",ض:"dh",ط:"th",ظ:"zh",ع:"",غ:"gh",ف:"f",ق:"q",ك:"k",ل:"l",م:"m",ن:"n",ه:"h",ة:"h",و:"w",ي:"y",ى:"a",ء:"",ئ:"",ؤ:""};
+const isAr=s=>/[\u0600-\u06FF]/.test(s);
+const normAr=s=>s.replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/(^|\s)ال/g,"$1");
+// samakan berbagai ejaan latin: fiqh=fikih, shorof=sharaf, hadits=hadis
+function key(w){
+  w=w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f'’`ʿʾ]/g,"").replace(/[^a-z0-9]/g,"");
+  w=w.replace(/^(al|as|ash|asy|at|ats|an|ar|ad|adz|az)(?=[a-z]{4})/,"");
+  w=w.replace(/sy|sh|ts/g,"s").replace(/dz|zh/g,"z").replace(/dh|dl/g,"d").replace(/th/g,"t").replace(/kh|ch/g,"h").replace(/gh/g,"g")
+     .replace(/q/g,"k").replace(/[pv]/g,"f").replace(/o/g,"a").replace(/e/g,"i").replace(/(.)\1+/g,"$1").replace(/(?<=.{3})h$/,"");
+  return w;
+}
+const skel=k=>k.replace(/(?!^)[aiuwy]/g,"");
+function dist(a,b){
+  const d=Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]!==b[j-1]));
+    if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+  }
+  return d[a.length][b.length];
+}
+function sim(q,t){
+  if(q===t)return 1;
+  if(q.length>=3&&t.startsWith(q))return .9;
+  if(q.length>=4&&t.includes(q))return .8;
+  let s=1-dist(q,t)/Math.max(q.length,t.length);
+  const a=skel(q),b=skel(t);
+  if(a.length>=3&&a===b)s=Math.max(s,.78);
+  return s;
+}
+const MAPEL_AR={Nahwu:"نحو",Sharaf:"صرف",Fiqih:"فقه",Hadits:"حديث",Aqidah:"عقيدة توحيد","Ushul Fiqih":"أصول الفقه","Musthalah Hadits":"مصطلح الحديث"};
+let INDEX=[];
+function reindex(){INDEX=DATA.map((d,id)=>{
+  const text=[d.judul,d.mapel,d.ust,d.jenis,d.format,d.alias].join(" ");
+  const words=text.split(/[\s-]+/);
+  words.push(...d.arab.split(/\s+/).map(w=>[...normAr(w)].map(c=>AR[c]||"").join("")));
+  return {...d,id,keys:[...new Set(words.map(key).filter(Boolean))],arn:normAr(d.arab+" "+(MAPEL_AR[d.mapel]||"")+" "+d.judul)};
+});}
+reindex();
+const STOP=new Set(["ust","ustadz","ustad","ustaz","kitab","file","cari","yang","yg","dong","soal","pdf","download","al","pelajaran","materi"]);
+function parse(q){
+  const hint={};
+  q=q.toLowerCase().replace(/\b(?:semester|smt|smst|sem)\s*([1-8])\b/,(_,n)=>{hint.semester=+n;return" "})
+     .replace(/\bkelas\s*([a-h])\b/,(_,k)=>{hint.kelas=k.toUpperCase();return" "});
+  return {hint,words:q.split(/[\s,.\-]+/).filter(w=>w&&!STOP.has(w))};
+}
+function score(item,words){
+  if(!words.length)return 1;
+  let total=0,hit=0;
+  for(const w of words){
+    let s=0;
+    if(isAr(w)){
+      const n=normAr(w);
+      if(item.arn.includes(n))s=1;
+      else{const k=key([...n].map(c=>AR[c]||"").join(""));if(k)s=Math.max(...item.keys.map(t=>sim(k,t)));}
+    }else{
+      const k=key(w);if(!k)continue;
+      s=Math.max(...item.keys.map(t=>sim(k,t)));
+    }
+    if(s>=.6){total+=s;hit++;}
+  }
+  return hit>=Math.ceil(words.length*.6)?total/words.length:0;
+}
+
+/* ---------- tampilan ---------- */
+const $=id=>document.getElementById(id);
+const MENU={kitab:"📕 Kitab",materi:"🌳 Materi & Tasyjir",soal:"📝 Contoh Soal"};
+const COLORS=["#f03e3e","#f59f00","#2f9e44","#1c7ed6","#ae3ec9","#0ca678"];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let menu="kitab";
+const FILTERS={semester:"Semua semester",kelas:"Semua kelas",ust:"Semua ustadz",mapel:"Semua pelajaran",jenis:"Semua jenis",format:"Semua format"};
+function buildFilters(){
+  const rows=DATA.filter(d=>d.menu===menu);
+  $("filters").innerHTML=Object.entries(FILTERS).map(([f,label])=>{
+    const vals=f==="semester"?[1,2,3,4,5,6,7,8]:f==="kelas"?[..."ABCDEFGH"]:[...new Set(rows.map(r=>r[f]))].sort();
+    return `<select id="f_${f}" aria-label="${label}"><option value="">${label}</option>${vals.map(v=>`<option value="${esc(v)}">${f==="semester"?"Semester ":f==="kelas"?"Kelas ":""}${esc(v)}</option>`).join("")}</select>`;
+  }).join("");
+}
+function cover(d){
+  return `<div class="cover" style="--c:${COLORS[d.mapel.length%COLORS.length]}"><div class="ar" lang="ar">${esc(d.arab)}</div><small>${esc(d.judul)}</small>${d.cover?`<img src="${esc(d.cover)}" alt="Sampul ${esc(d.judul)}" onerror="this.remove()">`:""}</div>`;
+}
+function tags(d){
+  return `<div class="tags">${[d.mapel,d.ust,"Smt "+d.semester,"Kelas "+(d.kelas.length===8?"A–H":d.kelas.join(",")),d.jenis,d.format].map(t=>`<span>${esc(t)}</span>`).join("")}</div>`;
+}
+function card(d,best){
+  return `<article class="card ${best?"best":""}" style="--c:${COLORS[d.mapel.length%COLORS.length]}" data-id="${d.id}">${cover(d)}<div>
+  ${best?"<small>🎯 Tebakan teratas</small><br>":""}<b>${esc(d.judul)}</b>
+  <div class="info">${esc(d.ust)} · Smt ${d.semester} · ${d.format}</div>${best?tags(d):""}
+  <button data-id="${d.id}">Lihat detail</button></div></article>`;
+}
+function detail(d){
+  $("modal").innerHTML=`${cover(d)}<h2>${esc(d.judul)}</h2>${tags(d)}<div id="preview"></div>
+  <div class="act">${d.file&&d.format==="PDF"?'<button id="see">👁 Lihat isi dulu</button>':""}
+  <button class="dl" id="get">⬇ Download ${d.format}</button>${db?'<button id="edit">✏️ Edit</button>':""}${isAdmin?'<button id="del">🗑 Hapus (admin)</button>':""}<button id="close">Kembali</button></div>`;
+  if($("edit"))$("edit").onclick=()=>fileForm(d);
+  if($("del"))$("del").onclick=()=>remove(d);
+  $("get").onclick=()=>download(d);
+  $("close").onclick=()=>$("modal").close();
+  if($("see"))$("see").onclick=()=>{
+    $("preview").innerHTML=`<p><a href="${esc(d.file)}" target="_blank" rel="noopener" style="color:var(--a2)">Buka di tab baru</a></p><iframe src="${esc(d.file)}" title="Pratinjau"></iframe>`;
+  };
+  $("modal").showModal();
+}
+function render(){
+  const {hint,words}=parse($("q").value);
+  const searching=!!$("q").value.trim();
+  const rows=INDEX.filter(d=>d.menu===menu&&Object.keys(FILTERS).every(f=>{
+    const v=$("f_"+f).value||hint[f];
+    if(!v)return true;
+    return f==="kelas"?d.kelas.includes(v):String(d[f])===String(v);
+  })).map(d=>({d,s:score(d,words)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s||a.d.semester-b.d.semester);
+  const n=Object.keys(FILTERS).filter(f=>$("f_"+f).value).length;
+  $("filterBtn").textContent="🎛 Filter"+(n?" ("+n+")":"");
+  $("info").textContent=rows.length+" file ditemukan";
+  if(!rows.length){
+    const other=Object.keys(MENU).filter(m=>m!==menu&&INDEX.some(d=>d.menu===m&&score(d,words)>0));
+    $("out").innerHTML=`<div class="empty">Belum ketemu. Coba kata lain atau reset filter.<br>${other.map(m=>`<button data-go="${m}">Ada di ${MENU[m]}</button>`).join(" ")}</div>`;
+    return;
+  }
+  if(searching){
+    $("out").innerHTML=card(rows[0].d,true)+`${rows.length>1?"<h2>Mungkin juga</h2>":""}<div class="grid">${rows.slice(1).map(r=>card(r.d)).join("")}</div>`;
+  }else{
+    const groups={};rows.forEach(r=>(groups[r.d.ust]??=[]).push(r.d));
+    $("out").innerHTML=Object.keys(groups).sort().map(u=>`<h2>👳 ${esc(u)}</h2><div class="grid">${groups[u].map(d=>card(d)).join("")}</div>`).join("");
+  }
+}
+function demoPdf(title){
+  const txt=`BT /F1 18 Tf 50 750 Td (FILE CONTOH: ${title.replace(/[()\\]/g,"")}) Tj ET`;
+  const objs=["<</Type/Catalog/Pages 2 0 R>>","<</Type/Pages/Kids[3 0 R]/Count 1>>","<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",`<</Length ${txt.length}>>stream\n${txt}\nendstream`,"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"];
+  let out="%PDF-1.4\n";const off=[];
+  objs.forEach((o,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${o}\nendobj\n`});
+  const x=out.length;
+  out+=`xref\n0 6\n0000000000 65535 f \n${off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`;
+  return new Blob([out],{type:"application/pdf"});
+}
+function download(d){
+  const a=document.createElement("a");
+  if(d.file_path){a.href=publicUrl(d.file_path,d.judul+"."+d.format.toLowerCase());}
+  else if(d.file){a.href=d.file;a.download=d.file.split("/").pop();}
+  else{
+    const pdf=d.format==="PDF";
+    a.href=URL.createObjectURL(pdf?demoPdf(d.judul):new Blob(["File contoh: "+d.judul],{type:"text/plain"}));
+    a.download=d.judul+(pdf?".pdf":" contoh.txt");
+  }
+  document.body.append(a);a.click();a.remove();
+}
+function setTheme(t){
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem("tema",t)}catch(e){}
+  [...$("themes").children].forEach(b=>b.classList.toggle("on",b.dataset.t===t));
+}
+function setMenu(m){
+  menu=m;buildFilters();
+  [...$("tabs").children].forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+  render();
+}
+$("themes").innerHTML=[["terang","☀️"],["gelap","🌙"],["hijau","🌿"],["ungu","🔮"]].map(([t,i])=>`<button data-t="${t}" aria-label="Tema ${t}" title="${t}">${i}</button>`).join("");
+$("tabs").innerHTML=Object.entries(MENU).map(([m,l])=>`<button data-m="${m}">${l}</button>`).join("");
+$("themes").onclick=e=>{const b=e.target.closest("button");if(b)setTheme(b.dataset.t)};
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b)setMenu(b.dataset.m)};
+$("filterBtn").onclick=()=>{
+  const open=$("filters").hidden;
+  $("filters").hidden=$("reset").hidden=!open;
+  $("filterBtn").setAttribute("aria-expanded",open);
+};
+$("q").oninput=()=>{
+  const q=$("q").value.toLowerCase();
+  const m=/\b(soal|uts|uas|latihan|tugas)\b/.test(q)?"soal":/\b(tasyjir|tasjir|pptx|slide|rangkuman)\b/.test(q)?"materi":menu;
+  if(m!==menu)setMenu(m);else render();
+};
+$("filters").onchange=render;
+$("reset").onclick=()=>{$("q").value="";buildFilters();render()};
+$("out").onclick=e=>{
+  const go=e.target.closest("[data-go]");
+  if(go)return setMenu(go.dataset.go);
+  const c=e.target.closest("[data-id]");
+  if(c)detail({...DATA[c.dataset.id]});
+};
+let saved;try{saved=localStorage.getItem("tema")}catch(e){}
+setTheme(saved||"terang");setMenu("kitab");
+
+/* ---------- online (Supabase) ---------- */
+const CFG=window.CONFIG||{};
+const db=CFG.url&&CFG.key&&window.supabase?window.supabase.createClient(CFG.url,CFG.key):null;
+let isAdmin=false,USTADZ=[],lastForm={};
+const MIME={pdf:"application/pdf",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",webp:"image/webp"};
+const publicUrl=(path,download)=>db.storage.from("berkas").getPublicUrl(path,download?{download}:undefined).data.publicUrl;
+async function load(){
+  if(!db)return;
+  const [f,u]=await Promise.all([db.from("files").select("*").order("created_at"),db.from("ustadz").select("nama").order("nama")]);
+  if(f.error||u.error){DATA.length=0;reindex();setMenu(menu);$("info").textContent="Gagal memuat data: "+(f.error||u.error).message;return;}
+  USTADZ=u.data.map(r=>r.nama);
+  DATA.length=0;
+  f.data.forEach(r=>DATA.push({...r,dbid:r.id,kelas:r.kelas.split(""),
+    file:publicUrl(r.file_path),cover:r.cover_path?publicUrl(r.cover_path):""}));
+  reindex();setMenu(menu);
+}
+async function upload(file,allowed){
+  const ext=file.name.split(".").pop().toLowerCase().replace("jpeg","jpg");
+  if(!allowed.includes(ext))throw new Error("Jenis file harus: "+allowed.join(", "));
+  if(file.size>50*1024*1024)throw new Error("Ukuran file maksimal 50 MB");
+  const path=Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
+  const {error}=await db.storage.from("berkas").upload(path,file,{contentType:MIME[ext]});
+  if(error)throw error;
+  return path;
+}
+function show(html){
+  $("modal").innerHTML=html+'<p><button id="close">Tutup</button></p>';
+  $("close").onclick=()=>$("modal").close();
+  if(!$("modal").open)$("modal").showModal();
+}
+const opts=(list,sel)=>list.map(v=>`<option ${String(v)===String(sel)?"selected":""}>${esc(v)}</option>`).join("");
+function fileForm(d){
+  if(!db)return show("<p>Web masih mode contoh. Isi dulu <b>config.js</b> sesuai PANDUAN.</p>");
+  if(!USTADZ.length)return show("<p>Daftar ustadz masih kosong. Admin perlu menambahkannya dulu.</p>");
+  const v=d||{menu,...lastForm};
+  const input=(n,label,extra="")=>`<label>${label}<input name="${n}" value="${esc(v[n]||"")}" ${extra}></label>`;
+  show(`<h2>${d?"Edit file":"Tambah file"}</h2><form id="form">
+  <label>File (PDF, PPTX, DOCX, maks 50 MB)${d?" - kosongkan kalau tidak diganti":""}<input type="file" name="file" accept=".pdf,.pptx,.docx" ${d?"":"required"}></label>
+  <label>Gambar sampul (opsional)<input type="file" name="cover" accept=".jpg,.jpeg,.png,.webp"></label>
+  <label>Menu<select name="menu">${Object.entries(MENU).map(([k,l])=>`<option value="${k}" ${k===v.menu?"selected":""}>${l}</option>`).join("")}</select></label>
+  ${input("judul","Judul",'required minlength="2" maxlength="150"')}
+  ${input("arab","Judul Arab (opsional)",'dir="auto" maxlength="150"')}
+  ${input("mapel","Pelajaran",'required minlength="2" maxlength="60" list="mapels"')}
+  <datalist id="mapels">${opts([...new Set([...Object.keys(MAPEL_AR),...DATA.map(x=>x.mapel)])])}</datalist>
+  <label>Ustadz<select name="ust" required>${opts(USTADZ,v.ust)}</select></label>
+  <label>Semester<select name="semester">${opts([1,2,3,4,5,6,7,8],v.semester)}</select></label>
+  <div class="kls">Kelas: ${[..."ABCDEFGH"].map(k=>`<label><input type="checkbox" name="kelas" value="${k}" ${(v.kelas||[]).includes(k)?"checked":""}>${k}</label>`).join("")}</div>
+  <label>Jenis<select name="jenis">${opts(["Kitab","Slide","Rangkuman","Tasyjir","UTS","UAS","Latihan Pekanan","Tugas"],v.jenis)}</select></label>
+  ${input("alias","Nama lain / kata kunci (opsional)",'maxlength="200"')}
+  <button class="dl" id="save">Simpan</button><div id="msg" role="status"></div></form>`);
+  $("form").onsubmit=async e=>{
+    e.preventDefault();
+    const fd=new FormData(e.target),msg=t=>$("msg").textContent=t;
+    const row=Object.fromEntries(["menu","judul","arab","mapel","ust","jenis","alias"].map(k=>[k,fd.get(k).trim()]));
+    row.semester=+fd.get("semester");row.kelas=fd.getAll("kelas").join("");
+    if(!row.kelas)return msg("Pilih minimal satu kelas.");
+    $("save").disabled=true;msg("Mengupload...");
+    try{
+      const file=fd.get("file"),cov=fd.get("cover");
+      if(file.size){row.file_path=await upload(file,["pdf","pptx","docx"]);row.format=row.file_path.split(".").pop().toUpperCase();}
+      if(cov.size)row.cover_path=await upload(cov,["jpg","png","webp"]);
+      const {error}=d?await db.from("files").update(row).eq("id",d.dbid):await db.from("files").insert(row);
+      if(error)throw error;
+      lastForm={menu:row.menu,mapel:row.mapel,ust:row.ust,semester:row.semester,kelas:row.kelas.split(""),jenis:row.jenis};
+      await load();
+      if(d)$("modal").close();else{fileForm();$("msg").textContent="Tersimpan: "+row.judul;}
+    }catch(err){msg("Gagal: "+err.message);$("save").disabled=false;}
+  };
+}
+async function remove(d){
+  if(!confirm("Hapus "+d.judul+"?"))return;
+  const {data,error}=await db.from("files").delete().eq("id",d.dbid).select();
+  if(error||!data.length)return alert("Gagal menghapus. Pastikan login sebagai admin.");
+  await db.storage.from("berkas").remove([d.file_path,d.cover_path].filter(Boolean));
+  $("modal").close();load();
+}
+function adminPanel(){
+  if(!db)return show("<p>Web masih mode contoh. Isi dulu <b>config.js</b> sesuai PANDUAN.</p>");
+  if(!isAdmin){
+    show(`<h2>Login admin</h2><form id="login"><label>Email<input name="email" type="email" required></label><label>Password<input name="password" type="password" required></label><button class="dl">Masuk</button><div id="msg" role="status"></div></form>`);
+    $("login").onsubmit=async e=>{
+      e.preventDefault();
+      const {error}=await db.auth.signInWithPassword(Object.fromEntries(new FormData(e.target)));
+      if(error)return $("msg").textContent="Gagal: "+error.message;
+      await checkAdmin();
+      if(isAdmin)adminPanel();else $("msg").textContent="Akun ini bukan admin.";
+    };
+    return;
+  }
+  show(`<h2>Kelola ustadz</h2><form id="ustForm"><input name="nama" placeholder="Nama ustadz baru" required minlength="2" maxlength="80"><button class="dl">Tambah</button><div id="msg" role="status"></div></form>
+  <div class="act">${USTADZ.map((u,i)=>`<button data-u="${i}">🗑 ${esc(u)}</button>`).join("")}</div><p><button id="out2">Keluar admin</button></p>`);
+  $("ustForm").onsubmit=async e=>{
+    e.preventDefault();
+    const {error}=await db.from("ustadz").insert({nama:new FormData(e.target).get("nama").trim()});
+    if(error)return $("msg").textContent="Gagal: "+error.message;
+    await load();adminPanel();
+  };
+  $("modal").querySelectorAll("[data-u]").forEach(b=>b.onclick=async()=>{
+    const nama=USTADZ[b.dataset.u];
+    if(!confirm("Hapus "+nama+"?"))return;
+    const {error}=await db.from("ustadz").delete().eq("nama",nama);
+    if(error)return $("msg").textContent="Gagal. Ustadz yang masih punya file tidak bisa dihapus.";
+    await load();adminPanel();
+  });
+  $("out2").onclick=async()=>{await db.auth.signOut();isAdmin=false;$("modal").close();};
+}
+async function checkAdmin(){
+  const {data}=await db.rpc("is_admin");isAdmin=data===true;
+}
+$("addBtn").onclick=()=>fileForm();
+$("adminBtn").onclick=adminPanel;
+if(db){DATA.length=0;reindex();setMenu("kitab");$("info").textContent="Memuat...";load();checkAdmin();}
+</script>
+</body>
+</html>
