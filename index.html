@@ -114,7 +114,9 @@ h1.brand{display:flex;align-items:center;gap:12px;font-size:inherit}
 .brand .bt b{display:block;font-size:19px;letter-spacing:.02em;color:var(--a)}.brand .bt small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
 #splash{position:fixed;inset:0;z-index:100;background:var(--hero);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;transition:opacity .5s,visibility .5s}
 #splash p{margin:0;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:14px}
+#splash{animation:splashOut .5s 1.3s forwards}
 #splash.off{opacity:0;visibility:hidden}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
 h2:not(.hero h2):not(dialog h2):not(.ahead h2)::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:8px;vertical-align:middle;background:linear-gradient(90deg,#c92a3a,#e0a92b,#1f9a8a,#1d4ed8)}
 /* hero */
 .hero{position:relative;overflow:hidden;padding-bottom:128px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23ffffff' stroke-opacity='.10' stroke-width='1'/%3E%3C/svg%3E"),var(--hero)}
@@ -197,9 +199,10 @@ dialog[open] .cover{animation:buka .7s cubic-bezier(.2,.8,.2,1)}
 <dialog id="modal"></dialog>
 <dialog id="adm" class="full"></dialog>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script defer src="config.js"></script>
 <script>
+addEventListener("DOMContentLoaded",async()=>{
 const IG="https://instagram.com/_.oubaeid";
 const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs",PDFWORKER="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
 const PRODI=[["IDAD","I'dad Lughawi"],["HKI","Hukum Keluarga Islam (HKI)"],["IH","Ilmu Hadits (IH)"],["HES","Hukum Ekonomi Syariah (HES)"],["BSA","Bahasa & Sastra Arab (BSA)"]];
@@ -210,4 +213,4 @@ const JENIS={kitab:["Kitab"],materi:["Ringkasan (cocok buat UAS)","Slide","Rangk
 const MENU={kitab:"Kitab",materi:"Materi & Tasyjir",soal:"Contoh Soal"};
 const FKEYS={kitab:["prodi","semester","ust","mapel","format"],materi:["prodi","semester","ust","mapel","jenis","format"],soal:["prodi","semester","kelas","ust","mapel","jenis","format"]};
 const FLABEL={prodi:"Semua prodi",semester:"Semua semester",kelas:"Semua kelas",ust:"Semua ustadz",mapel:"Semua pelajaran",jenis:"Semua jenis",format:"Semua format"};
-const MAPEL_DEFAULT=["Fahmul Masmu'","Kitabah","Qira'ah","Ta'bir","Qawaid Arabiyyah","Qawaid Imla'","Hifzhul Qur'an","Tauhid","Khat Arabiy","Adab Arabiyy","Nahwu","Sharaf","Balaghah","Muthala'ah","Insya'","Imla'","Mahfuzhat","Fiqih","Ushul Fiqih","Qawaid Fiqhi
+const MAPEL_DEFAULT=["Fahmul Masmu'","Kitabah","Qira'ah","Ta'bir","Qawaid Arabiyyah","Qawaid Imla'",
